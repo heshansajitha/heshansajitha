@@ -11,6 +11,7 @@ import sharp from "sharp";
 const OWNER = "heshansajitha";
 const TOPIC = "showcase";
 const EMAIL = "shane.dev.official.saji7@gmail.com";
+const DRIVE_URL = "https://drive.google.com/drive/folders/PASTE_YOUR_FOLDER_ID_HERE";
 const TIMEOUT_MS = 6000;
 const MAX_REDIRECTS = 5;
 const MAX_HTML_BYTES = 1_500_000;
@@ -577,6 +578,50 @@ function whatIBuildSvg(): string {
 </svg>
 `;
 }
+function driveBannerSvg(): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="196" viewBox="0 0 1200 196" role="img" aria-label="Public Google Drive Folder for Assets, Designs and Source Packs">
+  <defs>
+    <linearGradient id="driveBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="driveSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="driveBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <pattern id="driveGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="196" rx="16" fill="url(#driveBg)"/>
+  <rect width="1200" height="196" rx="16" fill="url(#driveGrid)" opacity="0.55"/>
+  <rect x="1" y="1" width="1198" height="194" rx="15" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <clipPath id="driveClip"><rect width="1200" height="196" rx="16"/></clipPath>
+  <g clip-path="url(#driveClip)">
+    <polygon points="0,0 248,0 186,196 0,196" fill="url(#driveSide)"/>
+    <polygon points="248,0 266,0 204,196 186,196" fill="#facc15"/>
+    <polygon points="266,0 276,0 214,196 204,196" fill="#22c55e" opacity="0.55"/>
+  </g>
+  <circle cx="104" cy="98" r="46" fill="#ffffff" opacity="0.14"/>
+  <circle cx="104" cy="98" r="36" fill="#ffffff"/>
+  <polygon points="104,74 118,97 90,97" fill="#16a34a"/>
+  <polygon points="82,111 96,88 108,111" fill="#eab308"/>
+  <polygon points="100,111 126,111 113,89" fill="#0f172a"/>
+  <rect x="294" y="32" width="222" height="26" rx="13" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="405" y="49" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#14532d">PUBLIC GOOGLE DRIVE</text>
+  <text x="294" y="95" font-family="${FONT}" font-size="28" font-weight="800" fill="#0f172a">Assets, Designs &amp; Source Packs</text>
+  <text x="294" y="128" font-family="${FONT}" font-size="15.5" font-weight="500" fill="#475569">Shared folder with reusable UI assets, design references, and working source files.</text>
+  <text x="294" y="156" font-family="${MONO}" font-size="12.5" font-weight="700" fill="#64748b">PUBLIC ACCESS  ·  ASSETS  ·  DESIGNS  ·  SOURCES</text>
+  <rect x="892" y="66" width="268" height="64" rx="12" fill="url(#driveBtn)"/>
+  <rect x="892" y="66" width="12" height="64" rx="4" fill="#facc15"/>
+  <text x="1032" y="104" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="800" letter-spacing="0.5" fill="#ffffff">OPEN DRIVE FOLDER  -&gt;</text>
+</svg>
+`;
+}
 function stackSphere(id: string, cx: number, cy: number, dataUri: string | null, fallback: string): string {
   const clipId = `stack-clip-${id}`;
   const center = dataUri
@@ -773,30 +818,107 @@ function renderEntry(entry: Entry): string {
     `<p><img src="${asset(entry.icon)}" width="42" align="absmiddle" alt=""> &nbsp; <a href="${target}"><img src="${asset(entry.link)}" height="28" align="absmiddle" alt="Visit ${escapeXml(entry.label)}"></a>${source}</p>`,
     `<h3><a href="${target}">${escapeXml(entry.title)}</a></h3>`,
     `<p>${escapeXml(entry.description)}</p>`,
+    "<br />",
     "---",
   ].join("\n\n");
 }
 function renderReadme(entries: Entry[]): string {
   const showcase = entries.length
-    ? entries.map(renderEntry).join("\n\n")
-    : `Nothing is listed here yet. Public repositories tagged with the \`${TOPIC}\` topic show up after the next sync.\n\n---`;
-  return `<p align="center"><img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%"></p>
+    ? entries.map(renderEntry).join("\n\n<br />\n\n")
+    : `<p align="center">Public repositories tagged with the <code>${TOPIC}</code> topic appear here automatically after sync.</p>\n\n<br />\n\n---`;
+  return `<div align="center">
+  <img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%" />
+</div>
 
-I'm Sajitha, a self-taught developer in Sri Lanka with no CS degree. I put together web platforms, blogs, AI apps, and reusable UI templates from scratch using AI-assisted workflows, focusing on shipping real things that actually run online.
+<br />
 
-### What I Build
+<div align="center">
+  <h2>Sajitha Heshan · Self-Taught Web Builder</h2>
+  <p>
+    Based in Sri Lanka (<code>UTC+05:30</code>) with no CS degree or formal software background.<br />
+    I do not write code manually from scratch. I use AI-assisted workflows and prompt-driven development ("vibe coding") to structure, test, and ship real web platforms online.
+  </p>
+  <p>
+    Every repository here focuses on practical layouts, working builds, and clean templates that anyone can configure and deploy.
+  </p>
+</div>
 
-<p align="center"><img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%"></p>
+<br />
 
-### Architecture & Delivery Pipeline
+<div align="center">
+  <h3>How Projects Go From Idea to Live</h3>
+  <p>
+    <strong>01. Layout &amp; Flow</strong> · Plan pages, hierarchy, and user paths clearly<br />
+    <strong>02. AI Build Loop</strong> · Generate, inspect, and refine components with AI tools<br />
+    <strong>03. Live Verification</strong> · Check static exports, build scripts, and real responsiveness<br />
+    <strong>04. Public Shipping</strong> · Deploy live demos and keep docs straightforward for reuse
+  </p>
+</div>
 
-<p align="center"><img src="assets/stack.svg" alt="Build Pipeline, Languages, Management and Deployment" width="100%"></p>
+<br />
+<hr />
+<br />
 
-## Showcase
+<div align="center">
+  <h2>What I Build</h2>
+  <p>Core areas I build and maintain across public repositories and template releases.</p>
+  <br />
+  <img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%" />
+</div>
+
+<br />
+<hr />
+<br />
+
+<div align="center">
+  <h2>Architecture &amp; Delivery Pipeline</h2>
+  <p>Languages detected from my public repositories alongside the AI tools, workflows, and hosts used to ship them.</p>
+  <br />
+  <img src="assets/stack.svg" alt="Build Pipeline, Languages, Management and Deployment" width="100%" />
+</div>
+
+<br />
+<hr />
+<br />
+
+<div align="center">
+  <h2>Public Assets, Designs &amp; Sources</h2>
+  <p>A shared Google Drive folder where I keep reusable UI assets, design files, and source packs open to browse.</p>
+  <br />
+  <a href="${DRIVE_URL}">
+    <img src="assets/drive-vault.svg" alt="Open Public Google Drive Folder" width="100%" />
+  </a>
+</div>
+
+<br />
+<hr />
+<br />
+
+<div align="center">
+  <h2>Selected Showcase</h2>
+  <p>Public repositories tagged with <code>${TOPIC}</code>, synced with live OG previews and site icons.</p>
+</div>
+
+<br />
 
 ${showcase}
 
-<p align="center"><a href="mailto:${EMAIL}"><img src="assets/contact-banner.svg" alt="Get in touch: ${EMAIL}. Sri Lanka (UTC+05:30). github.com/${OWNER}" width="100%"></a></p>
+<br />
+
+<div align="center">
+  <h2>Get In Touch</h2>
+  <p>Open for web template requests, project collaborations, or direct inquiries.</p>
+  <br />
+  <a href="mailto:${EMAIL}">
+    <img src="assets/contact-banner.svg" alt="Get in touch: ${EMAIL}. Sri Lanka (UTC+05:30). github.com/${OWNER}" width="100%" />
+  </a>
+</div>
+
+<br />
+
+<p align="center">
+  <sub>Sajitha Heshan · <code>github.com/${OWNER}</code> · Sri Lanka (UTC+05:30)</sub>
+</p>
 `;
 }
 async function fetchRepos(): Promise<Repo[]> {
@@ -843,6 +965,7 @@ export async function generate(repos: Repo[], rootDir: string): Promise<number> 
   await rm(finalDir, { recursive: true, force: true });
   await rename(tempDir, finalDir);
   await writeFile(path.join(assetsDir, "what-i-build.svg"), whatIBuildSvg());
+  await writeFile(path.join(assetsDir, "drive-vault.svg"), driveBannerSvg());
   await writeFile(path.join(assetsDir, "stack.svg"), await buildStackSvg(repos));
   await writeFile(path.join(rootDir, "README.md"), renderReadme(entries));
   return entries.length;
