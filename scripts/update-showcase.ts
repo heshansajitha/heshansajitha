@@ -8,7 +8,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { brotliDecompressSync, gunzipSync, inflateSync } from "node:zlib";
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import sharp from "sharp";
-
 const OWNER = "heshansajitha";
 const TOPIC = "showcase";
 const EMAIL = "shane.dev.official.saji7@gmail.com";
@@ -19,7 +18,7 @@ const MAX_OG_BYTES = 5_000_000;
 const MAX_ICON_BYTES = 1_000_000;
 const USER_AGENT = `Mozilla/5.0 (compatible; ${OWNER}-showcase/1.0; +https://github.com/${OWNER})`;
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
-
+const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 export interface Repo {
   name: string;
   description: string | null;
@@ -30,21 +29,19 @@ export interface Repo {
   pushed_at: string;
   archived: boolean;
   private?: boolean;
+  fork?: boolean;
 }
-
 interface PageMeta {
   title?: string;
   description?: string;
   image?: string;
   icons: string[];
 }
-
 interface Download {
   body: Buffer;
   type: string;
   url: URL;
 }
-
 interface Entry {
   title: string;
   description: string;
@@ -56,7 +53,70 @@ interface Entry {
   link: string;
   label: string;
 }
-
+interface StackTool {
+  name: string;
+  role: string;
+  domain: string;
+  fallback: string;
+}
+interface StackStage {
+  step: string;
+  title: string;
+  badgeBg: string;
+  badgeFg: string;
+  accent: string;
+  tools: StackTool[];
+}
+const STACK_STAGES: StackStage[] = [
+  {
+    step: "01",
+    title: "Languages & UI",
+    badgeBg: "#dcfce7",
+    badgeFg: "#14532d",
+    accent: "#14532d",
+    tools: [
+      { name: "TypeScript", role: "App Logic", domain: "typescriptlang.org", fallback: "TS" },
+      { name: "Next.js", role: "Full-Stack UI", domain: "nextjs.org", fallback: "NX" },
+      { name: "Tailwind CSS", role: "Design System", domain: "tailwindcss.com", fallback: "TW" },
+    ],
+  },
+  {
+    step: "02",
+    title: "Build & Manage",
+    badgeBg: "#fef9c3",
+    badgeFg: "#14532d",
+    accent: "#16a34a",
+    tools: [
+      { name: "Claude AI", role: "AI Build Engine", domain: "claude.ai", fallback: "AI" },
+      { name: "GitHub", role: "Source & Issues", domain: "github.com", fallback: "GH" },
+      { name: "Drizzle ORM", role: "Data Schema", domain: "orm.drizzle.team", fallback: "DZ" },
+    ],
+  },
+  {
+    step: "03",
+    title: "Middle Process",
+    badgeBg: "#dcfce7",
+    badgeFg: "#14532d",
+    accent: "#eab308",
+    tools: [
+      { name: "GH Actions", role: "Auto Workflows", domain: "github.com", fallback: "CI" },
+      { name: "Vite", role: "Fast Bundler", domain: "vitejs.dev", fallback: "VT" },
+      { name: "Node.js", role: "Sync & Scrapers", domain: "nodejs.org", fallback: "ND" },
+    ],
+  },
+  {
+    step: "04",
+    title: "Deployment",
+    badgeBg: "#0f172a",
+    badgeFg: "#facc15",
+    accent: "#0f172a",
+    tools: [
+      { name: "Cloudflare", role: "Edge Pages", domain: "cloudflare.com", fallback: "CF" },
+      { name: "Vercel", role: "App Hosting", domain: "vercel.com", fallback: "VC" },
+      { name: "GH Pages", role: "Static Out", domain: "pages.github.com", fallback: "GP" },
+    ],
+  },
+];
 const blocked = new BlockList();
 for (const [address, prefix] of [
   ["0.0.0.0", 8],
@@ -85,17 +145,14 @@ for (const [address, prefix] of [
 ] as const) {
   blocked.addSubnet(address, prefix, "ipv6");
 }
-
 const globalUnicast = new BlockList();
 globalUnicast.addSubnet("2000::", 3, "ipv6");
-
 function isPublicAddress(address: string): boolean {
   const family = isIP(address);
   if (family === 4) return !blocked.check(address, "ipv4");
   if (family === 6) return globalUnicast.check(address, "ipv6") && !blocked.check(address, "ipv6");
   return false;
 }
-
 export function toPublicUrl(value: string, base?: URL): URL | null {
   try {
     const url = new URL(value, base);
@@ -109,7 +166,6 @@ export function toPublicUrl(value: string, base?: URL): URL | null {
     return null;
   }
 }
-
 const guardedLookup: LookupFunction = (hostname, options, callback) => {
   lookup(hostname, { all: true }, (error, addresses) => {
     if (error) return callback(error, "", 4);
@@ -120,7 +176,6 @@ const guardedLookup: LookupFunction = (hostname, options, callback) => {
     callback(null, addresses[0].address, addresses[0].family);
   });
 };
-
 function open(url: URL, signal: AbortSignal): Promise<IncomingMessage> {
   const send = url.protocol === "https:" ? httpsRequest : httpRequest;
   return new Promise((resolve, reject) => {
@@ -142,7 +197,6 @@ function open(url: URL, signal: AbortSignal): Promise<IncomingMessage> {
     req.end();
   });
 }
-
 function readBody(response: IncomingMessage, maxBytes: number, truncate: boolean): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -159,7 +213,6 @@ function readBody(response: IncomingMessage, maxBytes: number, truncate: boolean
     response.on("error", reject);
   });
 }
-
 function decompress(body: Buffer, encoding: string | undefined): Buffer {
   const options = { maxOutputLength: MAX_OG_BYTES };
   if (encoding === "gzip") return gunzipSync(body, options);
@@ -167,7 +220,6 @@ function decompress(body: Buffer, encoding: string | undefined): Buffer {
   if (encoding === "br") return brotliDecompressSync(body, options);
   return body;
 }
-
 async function download(start: URL, maxBytes: number, truncate = false): Promise<Download | null> {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
   let url: URL | null = start;
@@ -197,7 +249,6 @@ async function download(start: URL, maxBytes: number, truncate = false): Promise
     return null;
   }
 }
-
 function decodeText({ body, type }: Download): string {
   const charset =
     /charset=["']?([\w-]+)/i.exec(type)?.[1] ??
@@ -209,7 +260,6 @@ function decodeText({ body, type }: Download): string {
     return new TextDecoder().decode(body);
   }
 }
-
 function clean(value: string | undefined | null, max: number): string {
   const text = (value ?? "")
     .toWellFormed()
@@ -220,13 +270,11 @@ function clean(value: string | undefined | null, max: number): string {
   if (chars.length <= max) return text;
   return `${chars.slice(0, max - 1).join("").trimEnd()}…`;
 }
-
 function parsePage(html: string, pageUrl: URL): PageMeta {
   const meta = new Map<string, string>();
   const icons: { href: string; score: number }[] = [];
   let title = "";
   const stack: DefaultTreeAdapterTypes.Node[] = [parse(html)];
-
   while (stack.length) {
     const node = stack.pop()!;
     if ("tagName" in node) {
@@ -254,10 +302,8 @@ function parsePage(html: string, pageUrl: URL): PageMeta {
       for (let i = node.childNodes.length - 1; i >= 0; i--) stack.push(node.childNodes[i]);
     }
   }
-
   const resolve = (href: string) => (href.startsWith("data:") ? href : toPublicUrl(href, pageUrl)?.href);
   const image = meta.get("og:image") ?? meta.get("twitter:image") ?? meta.get("twitter:image:src");
-
   return {
     title: meta.get("og:title") ?? title,
     description: meta.get("description") ?? meta.get("og:description"),
@@ -268,7 +314,6 @@ function parsePage(html: string, pageUrl: URL): PageMeta {
       .filter((href): href is string => Boolean(href)),
   };
 }
-
 async function fetchAsset(source: string, maxBytes: number): Promise<{ body: Buffer; type: string } | null> {
   if (source.startsWith("data:")) {
     const match = /^data:([^;,]*)((?:;[^;,]*)*),(.*)$/s.exec(source);
@@ -285,7 +330,6 @@ async function fetchAsset(source: string, maxBytes: number): Promise<{ body: Buf
   const url = toPublicUrl(source);
   return url ? download(url, maxBytes) : null;
 }
-
 async function saveOgImage(source: string, outDir: string, name: string): Promise<string | null> {
   const asset = await fetchAsset(source, MAX_OG_BYTES);
   if (!asset || !asset.type.startsWith("image/")) return null;
@@ -303,7 +347,6 @@ async function saveOgImage(source: string, outDir: string, name: string): Promis
     return null;
   }
 }
-
 async function faviconDataUri(candidates: string[]): Promise<string | null> {
   for (const source of candidates) {
     const asset = await fetchAsset(source, MAX_ICON_BYTES);
@@ -325,7 +368,6 @@ async function faviconDataUri(candidates: string[]): Promise<string | null> {
   }
   return null;
 }
-
 export function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -334,7 +376,6 @@ export function escapeXml(value: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
-
 function charWidth(char: string): number {
   if (/[ilI.,:;'|!]/.test(char)) return 0.32;
   if (/[fjrt()[\]\-/ ]/.test(char)) return 0.42;
@@ -343,11 +384,9 @@ function charWidth(char: string): number {
   if (/[A-Z]/.test(char)) return 0.73;
   return 0.62;
 }
-
 function measure(text: string, size: number): number {
   return Array.from(text).reduce((total, char) => total + charWidth(char), 0) * size;
 }
-
 function wrap(text: string, size: number, maxWidth: number, maxLines: number): string[] {
   const lines: string[] = [];
   let line = "";
@@ -375,7 +414,6 @@ function wrap(text: string, size: number, maxWidth: number, maxLines: number): s
   kept[maxLines - 1] = `${last.join("").trimEnd()}…`;
   return kept;
 }
-
 export function ogCard(repo: Repo, title: string, description: string): string {
   const titleSize = measure(title, 70) > 1180 ? 54 : 70;
   const titleLines = wrap(title, titleSize, 590, 3);
@@ -388,7 +426,6 @@ export function ogCard(repo: Repo, title: string, description: string): string {
   const footer = wrap(`github.com/${OWNER}/${repo.name}`, 22, 535, 1)[0];
   const lines = (items: string[], top: number, step: number) =>
     items.map((item, i) => `<tspan x="72" y="${Math.round(top + i * step)}">${escapeXml(item)}</tspan>`).join("");
-
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="${FONT}">
 <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V30" stroke="#e2e8f0" stroke-width="1.5"/></pattern></defs>
 <rect width="1200" height="630" fill="#f8fafc"/>
@@ -424,14 +461,12 @@ export function ogCard(repo: Repo, title: string, description: string): string {
 </svg>
 `;
 }
-
 export function sphereIcon(name: string, dataUri: string | null): string {
   const initial = (name.match(/[\p{L}\p{N}]/u)?.[0] ?? "#").toUpperCase();
   const center = dataUri
     ? `<circle cx="40" cy="37" r="20" fill="#ffffff"/>
 <image href="${dataUri}" x="25" y="22" width="30" height="30" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip)"/>`
     : `<text x="40" y="47" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="900" fill="#14532d">${escapeXml(initial)}</text>`;
-
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
 <defs>
 <radialGradient id="body" cx="0.36" cy="0.3" r="0.74">
@@ -460,7 +495,6 @@ ${center}
 </svg>
 `;
 }
-
 export function linkPill(label: string, isLive: boolean): string {
   const text = clean(label, 52);
   const textWidth = Math.ceil(measure(text, 13));
@@ -468,7 +502,6 @@ export function linkPill(label: string, isLive: boolean): string {
   const background = isLive ? "#14532d" : "#facc15";
   const foreground = isLive ? "#ffffff" : "#0f172a";
   const arrow = textWidth + 22;
-
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 28" width="${width}" height="28" role="img" aria-label="${escapeXml(text)}">
 <rect width="${width}" height="28" rx="14" fill="${background}"/>
 <text x="14" y="18.5" font-family="${FONT}" font-size="13" font-weight="700" fill="${foreground}" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${escapeXml(text)}</text>
@@ -476,7 +509,204 @@ export function linkPill(label: string, isLive: boolean): string {
 </svg>
 `;
 }
-
+function whatIBuildSvg(): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="What Sajitha Heshan Builds">
+  <style>
+    .sans{font-family:${FONT}}
+    .mono{font-family:${MONO}}
+    .dot{animation:p 2.8s ease-in-out infinite}
+    @keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+    @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  </style>
+  <rect width="1200" height="250" rx="16" fill="#f1f5f9"/>
+  <rect x="1" y="1" width="1198" height="248" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <g transform="translate(24,24)">
+    <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
+    <text class="mono" x="242" y="32" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">01</text>
+    <rect x="20" y="22" width="38" height="38" rx="9" fill="#dcfce7"/>
+    <rect x="29" y="31" width="20" height="14" rx="2" fill="none" stroke="#14532d" stroke-width="2"/>
+    <line x1="29" y1="36" x2="49" y2="36" stroke="#14532d" stroke-width="2"/>
+    <text class="sans" x="20" y="92" fill="#0f172a" font-size="19" font-weight="800">Web Platforms</text>
+    <text class="sans" x="20" y="120" fill="#475569" font-size="13.5">Functional online systems,</text>
+    <text class="sans" x="20" y="140" fill="#475569" font-size="13.5">dashboards and side-income</text>
+    <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">products built from scratch.</text>
+    <rect x="20" y="176" width="66" height="6" rx="3" fill="#facc15"/>
+  </g>
+  <g transform="translate(318,24)">
+    <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
+    <text class="mono" x="242" y="32" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">02</text>
+    <rect x="20" y="22" width="38" height="38" rx="9" fill="#fef9c3"/>
+    <circle cx="39" cy="41" r="8" fill="none" stroke="#14532d" stroke-width="2"/>
+    <circle class="dot" cx="39" cy="41" r="3" fill="#16a34a"/>
+    <text class="sans" x="20" y="92" fill="#0f172a" font-size="19" font-weight="800">AI Web Apps</text>
+    <text class="sans" x="20" y="120" fill="#475569" font-size="13.5">Practical AI tools, API</text>
+    <text class="sans" x="20" y="140" fill="#475569" font-size="13.5">wrappers and automated</text>
+    <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">content workflows.</text>
+    <rect x="20" y="176" width="66" height="6" rx="3" fill="#16a34a"/>
+  </g>
+  <g transform="translate(612,24)">
+    <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
+    <text class="mono" x="242" y="32" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">03</text>
+    <rect x="20" y="22" width="38" height="38" rx="9" fill="#dcfce7"/>
+    <line x1="28" y1="34" x2="50" y2="34" stroke="#14532d" stroke-width="2.2"/>
+    <line x1="28" y1="41" x2="46" y2="41" stroke="#14532d" stroke-width="2.2"/>
+    <line x1="28" y1="48" x2="40" y2="48" stroke="#16a34a" stroke-width="2.2"/>
+    <text class="sans" x="20" y="92" fill="#0f172a" font-size="19" font-weight="800">Blogs &amp; Content</text>
+    <text class="sans" x="20" y="120" fill="#475569" font-size="13.5">Fast static blogs with</text>
+    <text class="sans" x="20" y="140" fill="#475569" font-size="13.5">Markdown pipelines, SEO,</text>
+    <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">RSS feeds and sitemaps.</text>
+    <rect x="20" y="176" width="66" height="6" rx="3" fill="#facc15"/>
+  </g>
+  <g transform="translate(906,24)">
+    <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
+    <text class="mono" x="242" y="32" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">04</text>
+    <rect x="20" y="22" width="38" height="38" rx="9" fill="#fef9c3"/>
+    <rect x="28" y="31" width="9" height="20" rx="2" fill="#14532d"/>
+    <rect x="41" y="31" width="9" height="9" rx="2" fill="#16a34a"/>
+    <rect x="41" y="42" width="9" height="9" rx="2" fill="#eab308"/>
+    <text class="sans" x="20" y="92" fill="#0f172a" font-size="19" font-weight="800">UI Templates</text>
+    <text class="sans" x="20" y="120" fill="#475569" font-size="13.5">Reusable Next.js and Vite</text>
+    <text class="sans" x="20" y="140" fill="#475569" font-size="13.5">templates with config-based</text>
+    <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">themes and static exports.</text>
+    <rect x="20" y="176" width="66" height="6" rx="3" fill="#16a34a"/>
+  </g>
+</svg>
+`;
+}
+function stackSphere(id: string, cx: number, cy: number, dataUri: string | null, fallback: string): string {
+  const clipId = `stack-clip-${id}`;
+  const center = dataUri
+    ? `<circle cx="${cx}" cy="${cy}" r="11.5" fill="#ffffff"/>
+<image href="${dataUri}" x="${cx - 9.5}" y="${cy - 9.5}" width="19" height="19" preserveAspectRatio="xMidYMid meet" clip-path="url(#${clipId})"/>`
+    : `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" fill="#14532d">${escapeXml(fallback)}</text>`;
+  return `<g>
+<defs><clipPath id="${clipId}"><circle cx="${cx}" cy="${cy}" r="9.5"/></clipPath></defs>
+<ellipse cx="${cx}" cy="${cy + 20}" rx="15" ry="3.8" fill="url(#stack-shadow)"/>
+<circle cx="${cx}" cy="${cy}" r="19" fill="url(#stack-orb)"/>
+<circle cx="${cx}" cy="${cy}" r="18.4" fill="none" stroke="#14532d" stroke-opacity="0.3" stroke-width="1"/>
+${center}
+<ellipse cx="${cx - 5}" cy="${cy - 8.5}" rx="8.5" ry="4.5" transform="rotate(-30 ${cx - 5} ${cy - 8.5})" fill="url(#stack-gloss)"/>
+<path d="M${cx - 11} ${cy + 11}Q${cx} ${cy + 19} ${cx + 11} ${cy + 11}Q${cx} ${cy + 15.5} ${cx - 11} ${cy + 11}Z" fill="#ffffff" opacity="0.65"/>
+</g>`;
+}
+async function buildStackSvg(repos: Repo[]): Promise<string> {
+  const iconEntries = await Promise.all(
+    STACK_STAGES.flatMap((stage, sIdx) =>
+      stage.tools.map(async (tool, tIdx) => ({
+        key: `${sIdx}-${tIdx}`,
+        dataUri: await faviconDataUri([`https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`]),
+      })),
+    ),
+  );
+  const iconMap = new Map(iconEntries.map((item) => [item.key, item.dataUri]));
+  const langCounts = new Map<string, number>();
+  for (const repo of repos) {
+    if (repo.private || repo.archived || repo.fork || repo.name.toLowerCase() === OWNER.toLowerCase()) continue;
+    if (!repo.language) continue;
+    langCounts.set(repo.language, (langCounts.get(repo.language) ?? 0) + 1);
+  }
+  const topLangs = [...langCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const langTotal = topLangs.reduce((sum, [, count]) => sum + count, 0);
+  const langColors = ["#14532d", "#16a34a", "#eab308", "#0f172a"];
+  const langSummary = topLangs.length
+    ? topLangs.map(([label, count]) => `${label} (${count})`).join("  ·  ")
+    : "TypeScript  ·  Next.js  ·  HTML / CSS";
+  const barWidth = 1144;
+  let barCursor = 28;
+  const langBarSegments = topLangs.length
+    ? topLangs
+        .map(([, count], index) => {
+          const isLast = index === topLangs.length - 1;
+          const segWidth = isLast ? 28 + barWidth - barCursor : Math.max(24, Math.round((count / langTotal) * barWidth));
+          const rect = `<rect x="${barCursor}" y="382" width="${segWidth}" height="10" fill="${langColors[index % langColors.length]}"/>`;
+          barCursor += segWidth;
+          return rect;
+        })
+        .join("")
+    : `<rect x="28" y="382" width="${barWidth}" height="10" fill="url(#stack-bar-fallback)"/>`;
+  const cardsSvg = STACK_STAGES.map((stage, sIdx) => {
+    const cardX = 28 + sIdx * 290;
+    const cardY = 86;
+    const rowsSvg = stage.tools
+      .map((tool, tIdx) => {
+        const rowY = 74 + tIdx * 66;
+        const orb = stackSphere(`${sIdx}-${tIdx}`, 38, rowY + 20, iconMap.get(`${sIdx}-${tIdx}`) ?? null, tool.fallback);
+        const divider =
+          tIdx < stage.tools.length - 1
+            ? `<line x1="16" y1="${rowY + 52}" x2="254" y2="${rowY + 52}" stroke="#e2e8f0" stroke-width="1"/>`
+            : "";
+        return `${orb}
+<text class="sans" x="68" y="${rowY + 16}" fill="#0f172a" font-size="14.5" font-weight="700">${escapeXml(tool.name)}</text>
+<text class="mono" x="68" y="${rowY + 33}" fill="#64748b" font-size="11">${escapeXml(tool.role)}</text>
+${divider}`;
+      })
+      .join("\n");
+    const connector =
+      sIdx < STACK_STAGES.length - 1 ? `<path class="flow" d="M ${cardX + 270} 222 H ${cardX + 290}"/>` : "";
+    return `${connector}
+<g transform="translate(${cardX},${cardY})">
+<rect width="270" height="274" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect width="270" height="54" rx="14" fill="#f8fafc"/>
+<rect y="40" width="270" height="14" fill="#f8fafc"/>
+<line x1="0" y1="54" x2="270" y2="54" stroke="#e2e8f0"/>
+<rect x="14" y="15" width="38" height="24" rx="6" fill="${stage.badgeBg}"/>
+<text class="mono" x="33" y="31" fill="${stage.badgeFg}" font-size="11" font-weight="800" text-anchor="middle">${stage.step}</text>
+<text class="sans" x="62" y="32" fill="#0f172a" font-size="15.5" font-weight="800">${escapeXml(stage.title)}</text>
+<rect x="242" y="22" width="12" height="10" rx="3" fill="${stage.accent}"/>
+${rowsSvg}
+</g>`;
+  }).join("\n");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414" role="img" aria-label="Build Pipeline, Languages, Management and Deployment">
+<defs>
+<radialGradient id="stack-orb" cx="0.36" cy="0.3" r="0.74">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.38" stop-color="#ecfdf5"/>
+<stop offset="0.68" stop-color="#a7f3d0"/>
+<stop offset="0.88" stop-color="#34d399"/>
+<stop offset="1" stop-color="#14532d"/>
+</radialGradient>
+<radialGradient id="stack-shadow">
+<stop offset="0" stop-color="#0f172a" stop-opacity="0.32"/>
+<stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="stack-gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="stack-bar-fallback" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#14532d"/>
+<stop offset="0.65" stop-color="#16a34a"/>
+<stop offset="1" stop-color="#facc15"/>
+</linearGradient>
+<clipPath id="stack-bar-clip"><rect x="28" y="382" width="1144" height="10" rx="5"/></clipPath>
+</defs>
+<style>
+.sans{font-family:${FONT}}
+.mono{font-family:${MONO}}
+.flow{stroke:#16a34a;stroke-width:2.5;stroke-dasharray:5 5;fill:none;animation:fl 1.4s linear infinite}
+.pulse{animation:pu 2.6s ease-in-out infinite}
+@keyframes fl{to{stroke-dashoffset:-20}}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+</style>
+<rect width="1200" height="414" rx="18" fill="#f1f5f9"/>
+<rect x="1" y="1" width="1198" height="412" rx="17" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<polygon points="0,0 448,0 412,66 0,66" fill="#14532d"/>
+<polygon points="448,0 460,0 424,66 412,66" fill="#facc15"/>
+<circle class="pulse" cx="30" cy="33" r="5" fill="#22c55e"/>
+<text class="sans" x="48" y="39" fill="#ffffff" font-size="18.5" font-weight="800">HOW PROJECTS ARE BUILT &amp; SHIPPED</text>
+<text class="mono" x="1170" y="28" fill="#64748b" font-size="10.5" font-weight="700" text-anchor="end">DETECTED REPOSITORY LANGUAGES</text>
+<text class="mono" x="1170" y="48" fill="#14532d" font-size="12.5" font-weight="800" text-anchor="end">${escapeXml(langSummary)}</text>
+${cardsSvg}
+<rect x="28" y="382" width="1144" height="10" rx="5" fill="#e2e8f0"/>
+<g clip-path="url(#stack-bar-clip)">${langBarSegments}</g>
+</svg>
+`;
+}
 function formatName(name: string): string {
   return name
     .split(/[-_]+/)
@@ -484,7 +714,6 @@ function formatName(name: string): string {
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(" ");
 }
-
 function liveUrl(homepage: string | null): URL | null {
   const value = homepage?.trim();
   if (!value) return null;
@@ -493,12 +722,10 @@ function liveUrl(homepage: string | null): URL | null {
   if (url.hostname === "github.com" && url.pathname.toLowerCase().startsWith(`/${OWNER}/`)) return null;
   return url;
 }
-
 async function buildEntry(repo: Repo, outDir: string): Promise<Entry> {
   console.log(`- ${repo.name}`);
   const live = liveUrl(repo.homepage);
   let meta: PageMeta = { icons: [] };
-
   if (live) {
     const page = await download(live, MAX_HTML_BYTES, true);
     if (page && page.type.includes("html")) {
@@ -509,27 +736,22 @@ async function buildEntry(repo: Repo, outDir: string): Promise<Entry> {
       }
     }
   }
-
   const title = clean(meta.title, 90) || clean(formatName(repo.name), 90) || repo.name;
   const description =
     clean(meta.description, 280) || clean(repo.description, 280) || "No description has been added yet.";
-
   let og = meta.image ? await saveOgImage(meta.image, outDir, repo.name) : null;
   if (!og) {
     og = `${repo.name}-og.svg`;
     await writeFile(path.join(outDir, og), ogCard(repo, title, description));
   }
-
   const candidates = live
     ? [...meta.icons.slice(0, 4), `https://www.google.com/s2/favicons?domain=${live.hostname}&sz=128`]
     : [];
   const icon = `${repo.name}-icon.svg`;
   await writeFile(path.join(outDir, icon), sphereIcon(repo.name, await faviconDataUri(candidates)));
-
   const label = live ? live.hostname.replace(/^www\./, "") : `github.com/${OWNER}/${repo.name}`;
   const link = `${repo.name}-link.svg`;
   await writeFile(path.join(outDir, link), linkPill(label, Boolean(live)));
-
   return {
     title,
     description,
@@ -542,12 +764,10 @@ async function buildEntry(repo: Repo, outDir: string): Promise<Entry> {
     label,
   };
 }
-
 function renderEntry(entry: Entry): string {
   const asset = (file: string) => `assets/generated/${encodeURIComponent(file)}`;
   const target = escapeXml(entry.target);
   const source = entry.isLive ? ` &nbsp; <a href="${escapeXml(entry.repoUrl)}">Source</a>` : "";
-
   return [
     `<a href="${target}"><img src="${asset(entry.og)}" alt="${escapeXml(entry.title)}" width="100%"></a>`,
     `<p><img src="${asset(entry.icon)}" width="42" align="absmiddle" alt=""> &nbsp; <a href="${target}"><img src="${asset(entry.link)}" height="28" align="absmiddle" alt="Visit ${escapeXml(entry.label)}"></a>${source}</p>`,
@@ -556,26 +776,29 @@ function renderEntry(entry: Entry): string {
     "---",
   ].join("\n\n");
 }
-
 function renderReadme(entries: Entry[]): string {
   const showcase = entries.length
     ? entries.map(renderEntry).join("\n\n")
     : `Nothing is listed here yet. Public repositories tagged with the \`${TOPIC}\` topic show up after the next sync.\n\n---`;
+  return `<p align="center"><img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%"></p>
 
-  return `<img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%">
+I'm Sajitha, a self-taught developer in Sri Lanka with no CS degree. I put together web platforms, blogs, AI apps, and reusable UI templates from scratch using AI-assisted workflows, focusing on shipping real things that actually run online.
 
-I'm Sajitha, a self-taught developer in Sri Lanka. I build web platforms, blogs, AI-powered web apps, UI templates and practical online systems from scratch, using AI-assisted workflows. I don't have a CS degree. My focus is getting a working product online.
+### What I Build
 
-**Stack I use:** Next.js · React · TypeScript · Vite · Tailwind CSS · Drizzle ORM · Three.js · Cloudflare Pages · GitHub Actions
+<p align="center"><img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%"></p>
+
+### Architecture & Delivery Pipeline
+
+<p align="center"><img src="assets/stack.svg" alt="Build Pipeline, Languages, Management and Deployment" width="100%"></p>
 
 ## Showcase
 
 ${showcase}
 
-<a href="mailto:${EMAIL}"><img src="assets/contact-banner.svg" alt="Get in touch: ${EMAIL}. Sri Lanka (UTC+05:30). github.com/${OWNER}" width="100%"></a>
+<p align="center"><a href="mailto:${EMAIL}"><img src="assets/contact-banner.svg" alt="Get in touch: ${EMAIL}. Sri Lanka (UTC+05:30). github.com/${OWNER}" width="100%"></a></p>
 `;
 }
-
 async function fetchRepos(): Promise<Repo[]> {
   const headers: Record<string, string> = {
     accept: "application/vnd.github+json",
@@ -583,7 +806,6 @@ async function fetchRepos(): Promise<Repo[]> {
     "x-github-api-version": "2022-11-28",
   };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-
   const repos: Repo[] = [];
   for (let page = 1; ; page++) {
     const response = await fetch(
@@ -599,7 +821,6 @@ async function fetchRepos(): Promise<Repo[]> {
     if (batch.length < 100) return repos;
   }
 }
-
 export function selectRepos(repos: Repo[]): Repo[] {
   return repos
     .filter(
@@ -611,22 +832,21 @@ export function selectRepos(repos: Repo[]): Repo[] {
     )
     .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
 }
-
 export async function generate(repos: Repo[], rootDir: string): Promise<number> {
-  const finalDir = path.join(rootDir, "assets", "generated");
-  const tempDir = path.join(rootDir, "assets", ".generated-tmp");
+  const assetsDir = path.join(rootDir, "assets");
+  const finalDir = path.join(assetsDir, "generated");
+  const tempDir = path.join(assetsDir, ".generated-tmp");
   await rm(tempDir, { recursive: true, force: true });
   await mkdir(tempDir, { recursive: true });
-
   const entries: Entry[] = [];
   for (const repo of selectRepos(repos)) entries.push(await buildEntry(repo, tempDir));
-
   await rm(finalDir, { recursive: true, force: true });
   await rename(tempDir, finalDir);
+  await writeFile(path.join(assetsDir, "what-i-build.svg"), whatIBuildSvg());
+  await writeFile(path.join(assetsDir, "stack.svg"), await buildStackSvg(repos));
   await writeFile(path.join(rootDir, "README.md"), renderReadme(entries));
   return entries.length;
 }
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   fetchRepos()
