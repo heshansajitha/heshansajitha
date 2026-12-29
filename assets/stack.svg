@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-label="Core Stack and Deployment">
+  <style>
+    .sans{font-family:Segoe UI,Helvetica,Arial,sans-serif}
+    .mono{font-family:Consolas,Menlo,monospace}
+    .live{animation:lp 2.4s ease-in-out infinite}
+    @keyframes lp{0%,100%{opacity:1}50%{opacity:.25}}
+  </style>
+
+  <rect width="1200" height="210" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <polygon points="0,0 245,0 205,210 0,210" fill="#14532d"/>
+  <polygon points="245,0 255,0 215,210 205,210" fill="#facc15"/>
+
+  <text class="mono" x="32" y="54" fill="#facc15" font-size="11" font-weight="700" letter-spacing="1.5">ARCHITECTURE</text>
+  <text class="sans" x="32" y="92" fill="#ffffff" font-size="26" font-weight="800">Stack &amp;</text>
+  <text class="sans" x="32" y="122" fill="#ffffff" font-size="26" font-weight="800">Deployment</text>
+  <rect x="32" y="148" width="136" height="26" rx="6" fill="#0f3d21" stroke="#22c55e" stroke-opacity=".4"/>
+  <circle class="live" cx="46" cy="161" r="4" fill="#22c55e"/>
+  <text class="mono" x="58" y="165" fill="#dcfce7" font-size="10.5" font-weight="700">STATIC · EDGE</text>
+
+  <g transform="translate(268,22)">
+    <rect width="290" height="166" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="16" y="16" width="114" height="24" rx="6" fill="#dcfce7"/>
+    <text class="mono" x="73" y="32" fill="#14532d" font-size="11" font-weight="700" text-anchor="middle">01 · UI &amp; RENDER</text>
+
+    <circle cx="24" cy="68" r="4" fill="#14532d"/>
+    <text class="sans" x="38" y="73" fill="#0f172a" font-size="15" font-weight="700">Next.js &amp; React</text>
+    <text class="mono" x="272" y="73" fill="#64748b" font-size="11" text-anchor="end">App Router</text>
+    <line x1="16" y1="88" x2="274" y2="88" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="108" r="4" fill="#16a34a"/>
+    <text class="sans" x="38" y="113" fill="#0f172a" font-size="15" font-weight="700">TypeScript</text>
+    <text class="mono" x="272" y="113" fill="#64748b" font-size="11" text-anchor="end">Strict</text>
+    <line x1="16" y1="128" x2="274" y2="128" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="146" r="4" fill="#eab308"/>
+    <text class="sans" x="38" y="151" fill="#0f172a" font-size="15" font-weight="700">Tailwind &amp; Three.js</text>
+    <text class="mono" x="272" y="151" fill="#64748b" font-size="11" text-anchor="end">3D / CSS</text>
+  </g>
+
+  <g transform="translate(576,22)">
+    <rect width="290" height="166" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="16" y="16" width="122" height="24" rx="6" fill="#fef9c3"/>
+    <text class="mono" x="77" y="32" fill="#14532d" font-size="11" font-weight="700" text-anchor="middle">02 · BUILD &amp; DATA</text>
+
+    <circle cx="24" cy="68" r="4" fill="#14532d"/>
+    <text class="sans" x="38" y="73" fill="#0f172a" font-size="15" font-weight="700">Vite</text>
+    <text class="mono" x="272" y="73" fill="#64748b" font-size="11" text-anchor="end">Bundler</text>
+    <line x1="16" y1="88" x2="274" y2="88" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="108" r="4" fill="#16a34a"/>
+    <text class="sans" x="38" y="113" fill="#0f172a" font-size="15" font-weight="700">Drizzle ORM</text>
+    <text class="mono" x="272" y="113" fill="#64748b" font-size="11" text-anchor="end">Typed SQL</text>
+    <line x1="16" y1="128" x2="274" y2="128" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="146" r="4" fill="#eab308"/>
+    <text class="sans" x="38" y="151" fill="#0f172a" font-size="15" font-weight="700">Markdown Pipelines</text>
+    <text class="mono" x="272" y="151" fill="#64748b" font-size="11" text-anchor="end">SEO / RSS</text>
+  </g>
+
+  <g transform="translate(884,22)">
+    <rect width="290" height="166" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="16" y="16" width="114" height="24" rx="6" fill="#0f172a"/>
+    <text class="mono" x="73" y="32" fill="#facc15" font-size="11" font-weight="700" text-anchor="middle">03 · EDGE &amp; CI</text>
+
+    <circle cx="24" cy="68" r="4" fill="#14532d"/>
+    <text class="sans" x="38" y="73" fill="#0f172a" font-size="15" font-weight="700">Cloudflare Pages</text>
+    <text class="mono" x="272" y="73" fill="#64748b" font-size="11" text-anchor="end">Global Edge</text>
+    <line x1="16" y1="88" x2="274" y2="88" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="108" r="4" fill="#16a34a"/>
+    <text class="sans" x="38" y="113" fill="#0f172a" font-size="15" font-weight="700">GitHub Actions</text>
+    <text class="mono" x="272" y="113" fill="#64748b" font-size="11" text-anchor="end">Automation</text>
+    <line x1="16" y1="128" x2="274" y2="128" stroke="#e2e8f0"/>
+
+    <circle cx="24" cy="146" r="4" fill="#eab308"/>
+    <text class="sans" x="38" y="151" fill="#0f172a" font-size="15" font-weight="700">GitHub Pages</text>
+    <text class="mono" x="272" y="151" fill="#64748b" font-size="11" text-anchor="end">Static Out</text>
+  </g>
+</svg>
