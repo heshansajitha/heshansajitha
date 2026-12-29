@@ -1,0 +1,22 @@
+{
+  "name": "heshansajitha-profile",
+  "version": "1.0.0",
+  "scripts": {
+    "sync": "tsx scripts/update-showcase.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "private": true,
+  "dependencies": {
+    "parse5": "^8.1.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Sajitha Heshan</title>
+  <desc id="desc">Web platforms, AI sites, blogs and UI templates. Built from Sri Lanka.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .dot { animation: pulse 3.6s ease-in-out infinite; }
+    .sweep { animation: sweep 11s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes sweep { 0% { transform: translateX(-360px); } 100% { transform: translateX(1200px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .sweep { animation: none; }
+      .sweep { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <pattern id="diagonal" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V28" stroke="#e2e8f0" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#facc15" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#facc15" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1200" height="360"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="#ffffff"/>
+    <rect width="760" height="360" fill="url(#diagonal)"/>
+    <rect width="760" height="360" fill="url(#fade)"/>
+
+    <circle class="dot" cx="62" cy="47" r="6" fill="#16a34a"/>
+    <text class="mono" x="78" y="52" font-size="15" font-weight="700" fill="#475569" textLength="250" lengthAdjust="spacingAndGlyphs">@heshansajitha · Sri Lanka</text>
+
+    <text x="54" y="124" font-size="70" font-weight="800" fill="#0f172a" textLength="540" lengthAdjust="spacingAndGlyphs">Sajitha Heshan</text>
+    <rect x="56" y="140" width="84" height="7" fill="#facc15"/>
+    <text x="56" y="180" font-size="22" font-weight="700" fill="#14532d" textLength="540" lengthAdjust="spacingAndGlyphs">Web Platforms · AI Sites · Blogs · UI Templates</text>
+    <text x="56" y="208" font-size="16" fill="#475569" textLength="440" lengthAdjust="spacingAndGlyphs">Self-taught. I build working products from scratch.</text>
+
+    <g text-anchor="middle" font-weight="800" font-size="14">
+      <g transform="translate(101 280)">
+        <circle r="46" fill="#ffffff" stroke="#14532d" stroke-width="2"/>
+        <circle r="38" fill="#14532d"/>
+        <text y="5" fill="#ffffff" textLength="58" lengthAdjust="spacingAndGlyphs">NEXT.JS</text>
+      </g>
+      <g transform="translate(211 280)">
+        <circle r="46" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+        <circle r="38" fill="#facc15"/>
+        <text y="5" fill="#0f172a" textLength="58" lengthAdjust="spacingAndGlyphs">AI APPS</text>
+      </g>
+      <g transform="translate(321 280)">
+        <circle r="46" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <circle r="38" fill="#0f172a"/>
+        <text y="5" fill="#ffffff" textLength="62" lengthAdjust="spacingAndGlyphs">SYSTEMS</text>
+      </g>
+    </g>
+
+    <polygon points="694,0 704,0 614,360 604,360" fill="#22c55e"/>
+    <polygon points="730,0 1200,0 1200,360 640,360" fill="#14532d"/>
+    <polygon points="712,0 732,0 642,360 622,360" fill="#facc15"/>
+    <polygon points="1060,0 1200,0 1200,150" fill="#166534"/>
+
+    <g transform="translate(724 112) rotate(-8 105 72)">
+      <rect x="6" y="8" width="210" height="144" fill="#052e16" opacity="0.35"/>
+      <rect width="210" height="144" fill="#ffffff"/>
+      <rect width="46" height="144" fill="#0f172a"/>
+      <rect x="11" y="14" width="24" height="8" fill="#22c55e"/>
+      <path d="M11 38h24M11 52h20M11 66h24M11 80h16" stroke="#475569" stroke-width="5"/>
+      <rect x="60" y="14" width="88" height="10" fill="#0f172a"/>
+      <rect x="60" y="36" width="64" height="38" fill="#f1f5f9"/>
+      <rect x="132" y="36" width="64" height="38" fill="#dcfce7"/>
+      <path d="M68 126V104M84 126V94M100 126V110M116 126V88M132 126V98M148 126V84M164 126V92M180 126V80" stroke="#16a34a" stroke-width="9"/>
+    </g>
+
+    <g transform="translate(846 58) rotate(3 105 76)">
+      <rect x="6" y="9" width="210" height="152" fill="#052e16" opacity="0.35"/>
+      <rect width="210" height="152" fill="#f8fafc"/>
+      <rect width="210" height="66" fill="#bbf7d0"/>
+      <polygon points="0,66 62,20 108,66" fill="#16a34a"/>
+      <polygon points="64,66 134,30 186,66" fill="#166534"/>
+      <circle cx="172" cy="22" r="11" fill="#facc15"/>
+      <rect x="16" y="80" width="138" height="11" fill="#0f172a"/>
+      <path d="M16 105h178M16 119h164M16 133h112" stroke="#cbd5e1" stroke-width="6"/>
+    </g>
+
+    <g transform="translate(964 118) rotate(9 90 76)">
+      <rect x="6" y="9" width="180" height="152" fill="#052e16" opacity="0.35"/>
+      <rect width="180" height="152" fill="#ffffff"/>
+      <rect width="180" height="28" fill="#f1f5f9"/>
+      <circle cx="16" cy="14" r="6" fill="#16a34a"/>
+      <rect x="28" y="11" width="56" height="6" fill="#475569"/>
+      <rect x="62" y="40" width="104" height="24" fill="#14532d"/>
+      <path d="M72 52h80" stroke="#ffffff" stroke-width="5"/>
+      <rect x="14" y="72" width="124" height="38" fill="#f1f5f9"/>
+      <path d="M24 85h98M24 97h72" stroke="#94a3b8" stroke-width="5"/>
+      <rect x="14" y="122" width="122" height="18" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="142" y="122" width="24" height="18" fill="#facc15"/>
+    </g>
+
+    <g transform="translate(1104 276)" text-anchor="middle">
+      <circle r="62" fill="#14532d"/>
+      <circle r="56" fill="#facc15"/>
+      <circle r="47" fill="none" stroke="#14532d" stroke-width="2" stroke-dasharray="3 5"/>
+      <text y="-2" font-size="17" font-weight="900" fill="#0f172a" textLength="76" lengthAdjust="spacingAndGlyphs">BUILDER</text>
+      <text class="mono" y="19" font-size="14" font-weight="700" fill="#14532d">// LK</text>
+    </g>
+
+    <rect y="352" width="1200" height="8" fill="#16a34a"/>
+    <rect class="sweep" y="352" width="360" height="8" fill="url(#shine)"/>
+    <rect x="0.5" y="0.5" width="1199" height="359" fill="none" stroke="#e2e8f0"/>
+  </g>
+</svg>
