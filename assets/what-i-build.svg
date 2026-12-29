@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-label="What Sajitha Heshan Builds">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="What Sajitha Heshan Builds">
   <style>
-    .sans{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
     .dot{animation:p 2.8s ease-in-out infinite}
     @keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
     @media (prefers-reduced-motion:reduce){.dot{animation:none}}
   </style>
-
   <rect width="1200" height="250" rx="16" fill="#f1f5f9"/>
   <rect x="1" y="1" width="1198" height="248" rx="15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
-
   <g transform="translate(24,24)">
     <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
     <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
@@ -23,7 +21,6 @@
     <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">products built from scratch.</text>
     <rect x="20" y="176" width="66" height="6" rx="3" fill="#facc15"/>
   </g>
-
   <g transform="translate(318,24)">
     <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
     <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
@@ -37,7 +34,6 @@
     <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">content workflows.</text>
     <rect x="20" y="176" width="66" height="6" rx="3" fill="#16a34a"/>
   </g>
-
   <g transform="translate(612,24)">
     <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
     <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
@@ -52,7 +48,6 @@
     <text class="sans" x="20" y="160" fill="#475569" font-size="13.5">RSS feeds and sitemaps.</text>
     <rect x="20" y="176" width="66" height="6" rx="3" fill="#facc15"/>
   </g>
-
   <g transform="translate(906,24)">
     <rect width="270" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
     <polygon points="195,0 270,0 270,54 220,54" fill="#14532d"/>
