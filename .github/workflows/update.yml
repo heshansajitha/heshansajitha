@@ -1,57 +1,36 @@
-name: Update showcase
+name: Update Showcase
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: '0 0 1
   workflow_dispatch:
   push:
     branches:
       - main
     paths-ignore:
-      - "assets/generated/**"
-      - "README.md"
+      - 'assets/generated/**'
+      - 'README.md'
 
 permissions:
   contents: write
 
-concurrency:
-  group: update-showcase
-  cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Type check
-        run: npm run typecheck
-
-      - name: Generate README and assets
-        run: npm run sync
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md assets
-          if git diff --cached --quiet; then
-            echo "Nothing to commit"
-            exit 0
-          fi
-          git commit -m "chore: update showcase [skip ci]"
-          git pull --rebase
-          git push
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: sync showcase [skip ci]'
+          file_pattern: 'README.md assets'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: '41898282+github-actions[bot]@users.noreply.github.com'
