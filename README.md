@@ -18,18 +18,8 @@ Self-taught builder based in Sri Lanka with no CS degree. I put together web pla
   <img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%">
 </p>
 
-### Stack & Deployment
-
-<p>
-  <img src="https://img.shields.io/badge/Next.js-14532d?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/React-0f172a?style=flat-square&logo=react&logoColor=61dafb" alt="React">
-  <img src="https://img.shields.io/badge/TypeScript-1e3a8a?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-14532d?style=flat-square&logo=vite&logoColor=facc15" alt="Vite">
-  <img src="https://img.shields.io/badge/Tailwind_CSS-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/Drizzle_ORM-14532d?style=flat-square&logo=drizzle&logoColor=facc15" alt="Drizzle ORM">
-  <img src="https://img.shields.io/badge/Three.js-0f172a?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js">
-  <img src="https://img.shields.io/badge/Cloudflare_Pages-14532d?style=flat-square&logo=cloudflare&logoColor=facc15" alt="Cloudflare Pages">
-  <img src="https://img.shields.io/badge/GitHub_Actions-0f172a?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+<p align="center">
+  <img src="assets/stack.svg" alt="Stack and Deployment" width="100%">
 </p>
 
 ---
