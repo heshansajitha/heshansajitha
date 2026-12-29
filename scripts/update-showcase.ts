@@ -11,7 +11,7 @@ import sharp from "sharp";
 const OWNER = "heshansajitha";
 const TOPIC = "showcase";
 const EMAIL = "shane.dev.official.saji7@gmail.com";
-const DRIVE_URL = "https://drive.google.com/drive/folders/PASTE_YOUR_FOLDER_ID_HERE";
+const DRIVE_URL = "https://drive.google.com/drive/folders/1Er6O_KOCb1OZzLU_vhNrX2XxIZ4GcJ5l?usp=drive_link";
 const TIMEOUT_MS = 6000;
 const MAX_REDIRECTS = 5;
 const MAX_HTML_BYTES = 1_500_000;
@@ -578,6 +578,150 @@ function whatIBuildSvg(): string {
 </svg>
 `;
 }
+function workflowFlowSvg(): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="How Projects Go From Idea to Live">
+  <defs>
+    <radialGradient id="wf-orb" cx="0.35" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#dcfce7"/>
+      <stop offset="0.72" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </radialGradient>
+    <radialGradient id="wf-orb-gold" cx="0.35" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#fef9c3"/>
+      <stop offset="0.72" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#a16207"/>
+    </radialGradient>
+    <radialGradient id="wf-shadow">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wf-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wf-spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14532d"/>
+      <stop offset="0.5" stop-color="#16a34a"/>
+      <stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sans{font-family:${FONT}}
+    .mono{font-family:${MONO}}
+    .downflow{stroke:url(#wf-spine);stroke-width:3.5;stroke-dasharray:8 7;fill:none;animation:wfd 1.8s linear infinite}
+    .wfdot{animation:wfp 2.6s ease-in-out infinite}
+    @keyframes wfd{to{stroke-dashoffset:-30}}
+    @keyframes wfp{0%,100%{opacity:1}50%{opacity:.28}}
+    @media (prefers-reduced-motion:reduce){.downflow,.wfdot{animation:none}}
+  </style>
+
+  <line x1="112" y1="68" x2="112" y2="472" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <path class="downflow" d="M 112 68 V 472"/>
+
+  <polygon points="103,128 121,128 112,140" fill="#eab308"/>
+  <polygon points="103,262 121,262 112,274" fill="#16a34a"/>
+  <polygon points="103,396 121,396 112,408" fill="#14532d"/>
+
+  <g transform="translate(0,18)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#14532d" stroke-opacity="0.3" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d">01</text>
+
+    <polygon points="180,14 396,14 382,42 180,42" fill="#14532d"/>
+    <polygon points="396,14 408,14 394,42 382,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#ffffff">STAGE 01 · ORIGINAL UI</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Design Layout &amp; Visual Hierarchy</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">I design the page composition, visual style, color contrast, and user journey myself before any build starts.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#facc15"/>
+
+    <g transform="translate(960,18)">
+      <polygon points="18,10 156,10 144,68 6,68" fill="#dcfce7"/>
+      <polygon points="30,22 140,22 132,40 22,40" fill="#14532d"/>
+      <rect x="24" y="48" width="46" height="10" rx="3" fill="#16a34a"/>
+      <rect x="78" y="48" width="42" height="10" rx="3" fill="#eab308"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="146" x2="1120" y2="146" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,152)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb-gold)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#a16207" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">02</text>
+
+    <polygon points="180,14 402,14 388,42 180,42" fill="#facc15"/>
+    <polygon points="402,14 414,14 400,42 388,42" fill="#14532d"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#0f172a">STAGE 02 · AI BUILD LOOP</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Build Functionality With AI Workflows</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Turn my UI designs into working Next.js, Vite, and TypeScript builds through structured prompts and live iteration.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#16a34a"/>
+
+    <g transform="translate(960,18)">
+      <circle cx="42" cy="38" r="22" fill="#fef9c3"/>
+      <circle cx="112" cy="38" r="22" fill="#dcfce7"/>
+      <path d="M64 38H90" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle class="wfdot" cx="42" cy="38" r="7" fill="#eab308"/>
+      <circle class="wfdot" cx="112" cy="38" r="7" fill="#14532d"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="280" x2="1120" y2="280" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,286)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#14532d" stroke-opacity="0.3" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d">03</text>
+
+    <polygon points="180,14 406,14 392,42 180,42" fill="#16a34a"/>
+    <polygon points="406,14 418,14 404,42 392,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#ffffff">STAGE 03 · VERIFICATION</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Test Builds, Responsive Views &amp; Fixes</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Verify production exports, typechecks, and desktop-to-mobile responsiveness until every flow works cleanly.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#facc15"/>
+
+    <g transform="translate(960,18)">
+      <path d="M22 44L44 64L84 20" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="118" cy="44" r="18" fill="#dcfce7"/>
+      <path d="M110 44L116 50L128 36" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="414" x2="1120" y2="414" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,420)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb-gold)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#a16207" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">04</text>
+
+    <polygon points="180,14 402,14 388,42 180,42" fill="#0f172a"/>
+    <polygon points="402,14 414,14 400,42 388,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#facc15">STAGE 04 · PUBLIC LAUNCH</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Deploy Live &amp; Package Reusable Templates</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Ship live to Cloudflare, Vercel, or GitHub Pages with clean setup guides so others can configure and reuse them.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#14532d"/>
+
+    <g transform="translate(960,14)">
+      <circle cx="78" cy="42" r="28" fill="#14532d"/>
+      <path d="M64 56L92 28M70 28H92V50" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
+`;
+}
 function driveBannerSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="196" viewBox="0 0 1200 196" role="img" aria-label="Public Google Drive Folder for Assets, Designs and Source Packs">
   <defs>
@@ -614,7 +758,7 @@ function driveBannerSvg(): string {
   <rect x="294" y="32" width="222" height="26" rx="13" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
   <text x="405" y="49" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#14532d">PUBLIC GOOGLE DRIVE</text>
   <text x="294" y="95" font-family="${FONT}" font-size="28" font-weight="800" fill="#0f172a">Assets, Designs &amp; Source Packs</text>
-  <text x="294" y="128" font-family="${FONT}" font-size="15.5" font-weight="500" fill="#475569">Shared folder with reusable UI assets, design references, and working source files.</text>
+  <text x="294" y="128" font-family="${FONT}" font-size="15.5" font-weight="500" fill="#475569">Shared folder with reusable UI assets, design files, and working source packs.</text>
   <text x="294" y="156" font-family="${MONO}" font-size="12.5" font-weight="700" fill="#64748b">PUBLIC ACCESS  ·  ASSETS  ·  DESIGNS  ·  SOURCES</text>
   <rect x="892" y="66" width="268" height="64" rx="12" fill="url(#driveBtn)"/>
   <rect x="892" y="66" width="12" height="64" rx="4" fill="#facc15"/>
@@ -815,7 +959,7 @@ function renderEntry(entry: Entry): string {
   const source = entry.isLive ? ` &nbsp; <a href="${escapeXml(entry.repoUrl)}">Source</a>` : "";
   return [
     `<a href="${target}"><img src="${asset(entry.og)}" alt="${escapeXml(entry.title)}" width="100%"></a>`,
-    `<p><img src="${asset(entry.icon)}" width="42" align="absmiddle" alt=""> &nbsp; <a href="${target}"><img src="${asset(entry.link)}" height="28" align="absmiddle" alt="Visit ${escapeXml(entry.label)}"></a>${source}</p>`,
+    `<p><a href="${target}"><img src="${asset(entry.icon)}" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="${target}"><img src="${asset(entry.link)}" height="28" align="absmiddle" alt="Visit ${escapeXml(entry.label)}"></a>${source}</p>`,
     `<h3><a href="${target}">${escapeXml(entry.title)}</a></h3>`,
     `<p>${escapeXml(entry.description)}</p>`,
     "<br />",
@@ -827,32 +971,45 @@ function renderReadme(entries: Entry[]): string {
     ? entries.map(renderEntry).join("\n\n<br />\n\n")
     : `<p align="center">Public repositories tagged with the <code>${TOPIC}</code> topic appear here automatically after sync.</p>\n\n<br />\n\n---`;
   return `<div align="center">
-  <img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%" />
+  <a href="#sajitha-heshan--web-builder--ui-designer">
+    <img src="assets/hero.svg" alt="Sajitha Heshan. Web platforms, AI sites, blogs and UI templates." width="100%" />
+  </a>
 </div>
 
 <br />
 
 <div align="center">
-  <h2>Sajitha Heshan · Self-Taught Web Builder</h2>
+  <h2>Sajitha Heshan · Web Builder &amp; UI Designer</h2>
   <p>
-    Based in Sri Lanka (<code>UTC+05:30</code>) with no CS degree or formal software background.<br />
-    I do not write code manually from scratch. I use AI-assisted workflows and prompt-driven development ("vibe coding") to structure, test, and ship real web platforms online.
+    I design my own UI layouts, visual styles, and product structures from scratch, and build functional web platforms using AI-assisted workflows ("vibe coding").
   </p>
   <p>
-    Every repository here focuses on practical layouts, working builds, and clean templates that anyone can configure and deploy.
+    My work focuses on clear visual structure, practical user flows, fast deployments, and reusable templates that run cleanly online.
   </p>
 </div>
 
 <br />
+<hr />
+<br />
 
 <div align="center">
-  <h3>How Projects Go From Idea to Live</h3>
-  <p>
-    <strong>01. Layout &amp; Flow</strong> · Plan pages, hierarchy, and user paths clearly<br />
-    <strong>02. AI Build Loop</strong> · Generate, inspect, and refine components with AI tools<br />
-    <strong>03. Live Verification</strong> · Check static exports, build scripts, and real responsiveness<br />
-    <strong>04. Public Shipping</strong> · Deploy live demos and keep docs straightforward for reuse
-  </p>
+  <h2>How Projects Go From Idea to Live</h2>
+  <p>My four-stage process from designing the original UI to shipping the working site online.</p>
+  <br />
+  <a href="#how-projects-go-from-idea-to-live">
+    <img src="assets/workflow-flow.svg" alt="Four-stage workflow from original UI design to public deployment" width="100%" />
+  </a>
+  <br /><br />
+  <details>
+    <summary><strong>Tap here to expand workflow breakdown</strong></summary>
+    <br />
+    <p>
+      <strong>01 · Design Layout &amp; Hierarchy</strong> — Map out pages, visual contrast, typography, and user paths from scratch.<br />
+      <strong>02 · AI Build Loop</strong> — Convert those UI designs into TypeScript, Next.js, or Vite code through structured AI prompting.<br />
+      <strong>03 · Verify &amp; Refine</strong> — Run production builds, typechecks, and desktop/mobile checks until every flow behaves properly.<br />
+      <strong>04 · Public Launch</strong> — Deploy live demos on Cloudflare, Vercel, or GitHub Pages with clear setup guides.
+    </p>
+  </details>
 </div>
 
 <br />
@@ -861,9 +1018,22 @@ function renderReadme(entries: Entry[]): string {
 
 <div align="center">
   <h2>What I Build</h2>
-  <p>Core areas I build and maintain across public repositories and template releases.</p>
+  <p>Main categories of web products, AI sites, content platforms, and UI templates I build and ship.</p>
   <br />
-  <img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%" />
+  <a href="#what-i-build">
+    <img src="assets/what-i-build.svg" alt="Web Platforms, AI Web Apps, Blogs and UI Templates" width="100%" />
+  </a>
+  <br /><br />
+  <details>
+    <summary><strong>Tap here to expand build focus</strong></summary>
+    <br />
+    <p>
+      <strong>Web Platforms</strong> — Complete web systems, dashboards, and side-income products.<br />
+      <strong>AI Web Apps</strong> — Practical AI interfaces, API integrations, and automated content tools.<br />
+      <strong>Blogs &amp; Content</strong> — Fast static blogs with Markdown pipelines, SEO, RSS feeds, and sitemaps.<br />
+      <strong>UI Templates</strong> — Config-driven Next.js and Vite templates ready for clean deployment.
+    </p>
+  </details>
 </div>
 
 <br />
@@ -872,9 +1042,22 @@ function renderReadme(entries: Entry[]): string {
 
 <div align="center">
   <h2>Architecture &amp; Delivery Pipeline</h2>
-  <p>Languages detected from my public repositories alongside the AI tools, workflows, and hosts used to ship them.</p>
+  <p>Languages detected across my public repositories alongside the AI tools, automation steps, and hosts used to ship them.</p>
   <br />
-  <img src="assets/stack.svg" alt="Build Pipeline, Languages, Management and Deployment" width="100%" />
+  <a href="#architecture--delivery-pipeline">
+    <img src="assets/stack.svg" alt="Build Pipeline, Languages, Management and Deployment" width="100%" />
+  </a>
+  <br /><br />
+  <details>
+    <summary><strong>Tap here to expand pipeline details</strong></summary>
+    <br />
+    <p>
+      <strong>01 · Languages &amp; UI</strong> — TypeScript, Next.js, Tailwind CSS<br />
+      <strong>02 · Build &amp; Manage</strong> — Claude AI, GitHub, Drizzle ORM<br />
+      <strong>03 · Middle Process</strong> — GitHub Actions, Vite, Node.js sync &amp; scrapers<br />
+      <strong>04 · Deployment</strong> — Cloudflare Pages, Vercel, GitHub Pages
+    </p>
+  </details>
 </div>
 
 <br />
@@ -883,7 +1066,7 @@ function renderReadme(entries: Entry[]): string {
 
 <div align="center">
   <h2>Public Assets, Designs &amp; Sources</h2>
-  <p>A shared Google Drive folder where I keep reusable UI assets, design files, and source packs open to browse.</p>
+  <p>Open Google Drive folder where I share reusable UI assets, design files, and working source packs.</p>
   <br />
   <a href="${DRIVE_URL}">
     <img src="assets/drive-vault.svg" alt="Open Public Google Drive Folder" width="100%" />
@@ -907,7 +1090,7 @@ ${showcase}
 
 <div align="center">
   <h2>Get In Touch</h2>
-  <p>Open for web template requests, project collaborations, or direct inquiries.</p>
+  <p>Open for web template requests, UI builds, or direct project inquiries.</p>
   <br />
   <a href="mailto:${EMAIL}">
     <img src="assets/contact-banner.svg" alt="Get in touch: ${EMAIL}. Sri Lanka (UTC+05:30). github.com/${OWNER}" width="100%" />
@@ -965,6 +1148,7 @@ export async function generate(repos: Repo[], rootDir: string): Promise<number> 
   await rm(finalDir, { recursive: true, force: true });
   await rename(tempDir, finalDir);
   await writeFile(path.join(assetsDir, "what-i-build.svg"), whatIBuildSvg());
+  await writeFile(path.join(assetsDir, "workflow-flow.svg"), workflowFlowSvg());
   await writeFile(path.join(assetsDir, "drive-vault.svg"), driveBannerSvg());
   await writeFile(path.join(assetsDir, "stack.svg"), await buildStackSvg(repos));
   await writeFile(path.join(rootDir, "README.md"), renderReadme(entries));
