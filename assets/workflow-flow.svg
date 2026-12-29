@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="How Projects Go From Idea to Live">
+  <defs>
+    <radialGradient id="wf-orb" cx="0.35" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#dcfce7"/>
+      <stop offset="0.72" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </radialGradient>
+    <radialGradient id="wf-orb-gold" cx="0.35" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#fef9c3"/>
+      <stop offset="0.72" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#a16207"/>
+    </radialGradient>
+    <radialGradient id="wf-shadow">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wf-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wf-spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14532d"/>
+      <stop offset="0.5" stop-color="#16a34a"/>
+      <stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    .downflow{stroke:url(#wf-spine);stroke-width:3.5;stroke-dasharray:8 7;fill:none;animation:wfd 1.8s linear infinite}
+    .wfdot{animation:wfp 2.6s ease-in-out infinite}
+    @keyframes wfd{to{stroke-dashoffset:-30}}
+    @keyframes wfp{0%,100%{opacity:1}50%{opacity:.28}}
+    @media (prefers-reduced-motion:reduce){.downflow,.wfdot{animation:none}}
+  </style>
+
+  <line x1="112" y1="68" x2="112" y2="472" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <path class="downflow" d="M 112 68 V 472"/>
+
+  <polygon points="103,128 121,128 112,140" fill="#eab308"/>
+  <polygon points="103,262 121,262 112,274" fill="#16a34a"/>
+  <polygon points="103,396 121,396 112,408" fill="#14532d"/>
+
+  <g transform="translate(0,18)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#14532d" stroke-opacity="0.3" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d">01</text>
+
+    <polygon points="180,14 396,14 382,42 180,42" fill="#14532d"/>
+    <polygon points="396,14 408,14 394,42 382,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#ffffff">STAGE 01 · ORIGINAL UI</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Design Layout &amp; Visual Hierarchy</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">I design the page composition, visual style, color contrast, and user journey myself before any build starts.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#facc15"/>
+
+    <g transform="translate(960,18)">
+      <polygon points="18,10 156,10 144,68 6,68" fill="#dcfce7"/>
+      <polygon points="30,22 140,22 132,40 22,40" fill="#14532d"/>
+      <rect x="24" y="48" width="46" height="10" rx="3" fill="#16a34a"/>
+      <rect x="78" y="48" width="42" height="10" rx="3" fill="#eab308"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="146" x2="1120" y2="146" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,152)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb-gold)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#a16207" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">02</text>
+
+    <polygon points="180,14 402,14 388,42 180,42" fill="#facc15"/>
+    <polygon points="402,14 414,14 400,42 388,42" fill="#14532d"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#0f172a">STAGE 02 · AI BUILD LOOP</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Build Functionality With AI Workflows</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Turn my UI designs into working Next.js, Vite, and TypeScript builds through structured prompts and live iteration.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#16a34a"/>
+
+    <g transform="translate(960,18)">
+      <circle cx="42" cy="38" r="22" fill="#fef9c3"/>
+      <circle cx="112" cy="38" r="22" fill="#dcfce7"/>
+      <path d="M64 38H90" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle class="wfdot" cx="42" cy="38" r="7" fill="#eab308"/>
+      <circle class="wfdot" cx="112" cy="38" r="7" fill="#14532d"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="280" x2="1120" y2="280" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,286)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#14532d" stroke-opacity="0.3" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d">03</text>
+
+    <polygon points="180,14 406,14 392,42 180,42" fill="#16a34a"/>
+    <polygon points="406,14 418,14 404,42 392,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#ffffff">STAGE 03 · VERIFICATION</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Test Builds, Responsive Views &amp; Fixes</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Verify production exports, typechecks, and desktop-to-mobile responsiveness until every flow works cleanly.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#facc15"/>
+
+    <g transform="translate(960,18)">
+      <path d="M22 44L44 64L84 20" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="118" cy="44" r="18" fill="#dcfce7"/>
+      <path d="M110 44L116 50L128 36" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <line x1="180" y1="414" x2="1120" y2="414" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g transform="translate(0,420)">
+    <ellipse cx="112" cy="84" rx="28" ry="6" fill="url(#wf-shadow)"/>
+    <circle cx="112" cy="48" r="34" fill="url(#wf-orb-gold)"/>
+    <circle cx="112" cy="48" r="33" fill="none" stroke="#a16207" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="101" cy="30" rx="16" ry="8" transform="rotate(-28 101 30)" fill="url(#wf-gloss)"/>
+    <text class="mono" x="112" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">04</text>
+
+    <polygon points="180,14 402,14 388,42 180,42" fill="#0f172a"/>
+    <polygon points="402,14 414,14 400,42 388,42" fill="#facc15"/>
+    <text class="mono" x="196" y="32" font-size="12" font-weight="800" letter-spacing="1.2" fill="#facc15">STAGE 04 · PUBLIC LAUNCH</text>
+
+    <text class="sans" x="180" y="74" font-size="25" font-weight="800" fill="#0f172a">Deploy Live &amp; Package Reusable Templates</text>
+    <text class="sans" x="180" y="100" font-size="15.5" font-weight="500" fill="#475569">Ship live to Cloudflare, Vercel, or GitHub Pages with clean setup guides so others can configure and reuse them.</text>
+    <rect x="180" y="112" width="120" height="4" rx="2" fill="#14532d"/>
+
+    <g transform="translate(960,14)">
+      <circle cx="78" cy="42" r="28" fill="#14532d"/>
+      <path d="M64 56L92 28M70 28H92V50" fill="none" stroke="#facc15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

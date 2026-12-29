@@ -33,7 +33,7 @@
   <rect x="294" y="32" width="222" height="26" rx="13" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
   <text x="405" y="49" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#14532d">PUBLIC GOOGLE DRIVE</text>
   <text x="294" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f172a">Assets, Designs &amp; Source Packs</text>
-  <text x="294" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#475569">Shared folder with reusable UI assets, design references, and working source files.</text>
+  <text x="294" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#475569">Shared folder with reusable UI assets, design files, and working source packs.</text>
   <text x="294" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#64748b">PUBLIC ACCESS  ·  ASSETS  ·  DESIGNS  ·  SOURCES</text>
   <rect x="892" y="66" width="268" height="64" rx="12" fill="url(#driveBtn)"/>
   <rect x="892" y="66" width="12" height="64" rx="4" fill="#facc15"/>
