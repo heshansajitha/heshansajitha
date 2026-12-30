@@ -36,7 +36,6 @@
     <circle r="59" fill="#14532d"/>
     <text y="-8" font-size="16" font-weight="900" fill="#ffffff">EMAIL</text>
     <text y="14" font-size="16" font-weight="900" fill="#facc15">ME</text>
-    <path d="M-9 38L9 24M-4 24H9V37" fill="none" stroke="#ffffff" stroke-width="3"/>
   </g>
 
   <rect y="208" width="1200" height="12" fill="#facc15"/>
