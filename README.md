@@ -76,7 +76,7 @@
 <div align="center">
   <h2>Public Assets, Designs &amp; Sources</h2>
   <p>Open Google Drive folder with reusable UI assets, design files, and working source packs.</p>
-  <a href="https://drive.google.com/drive/folders/PASTE_YOUR_FOLDER_ID_HERE">
+  <a href="https://drive.google.com/drive/folders/1Er6O_KOCb1OZzLU_vhNrX2XxIZ4GcJ5l?usp=drive_link">
     <img src="assets/drive-vault.svg" alt="Open Public Google Drive Folder" width="100%" />
   </a>
 </div>
@@ -88,7 +88,7 @@
   <p>Public repositories tagged with <code>showcase</code>, synced with live OG previews and site icons.</p>
 </div>
 
-<a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-og.jpg" alt="Nadeesha Perera — Product &amp; Brand Designer" width="100%"></a>
+<a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-og.png" alt="Nadeesha Perera — Product &amp; Brand Designer" width="100%"></a>
 
 <p><a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-icon.svg" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-link.svg" height="28" align="absmiddle" alt="Visit heshansajitha.github.io"></a> &nbsp; <a href="https://github.com/heshansajitha/designer-atelier-portfolio">Source</a></p>
 
