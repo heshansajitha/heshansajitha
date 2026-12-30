@@ -88,7 +88,23 @@
   <p>Public repositories tagged with <code>showcase</code>, synced with live OG previews and site icons.</p>
 </div>
 
-<p align="center">Public repositories tagged with the <code>showcase</code> topic appear here automatically after sync.</p>
+<a href="https://heshansajitha.github.io/tactile-atelier-portfolio/"><img src="assets/generated/tactile-atelier-portfolio-og.jpg" alt="Elliot Marsh — Product &amp; Brand Designer" width="100%"></a>
+
+<p><a href="https://heshansajitha.github.io/tactile-atelier-portfolio/"><img src="assets/generated/tactile-atelier-portfolio-icon.svg" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="https://heshansajitha.github.io/tactile-atelier-portfolio/"><img src="assets/generated/tactile-atelier-portfolio-link.svg" height="28" align="absmiddle" alt="Visit heshansajitha.github.io"></a> &nbsp; <a href="https://github.com/heshansajitha/tactile-atelier-portfolio">Source</a></p>
+
+<h3><a href="https://heshansajitha.github.io/tactile-atelier-portfolio/">Elliot Marsh — Product &amp; Brand Designer</a></h3>
+
+<p>Product and brand designer in Lisbon. App design, design systems, redesigns and identity work with documented outcomes.</p>
+
+---
+
+<a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-og.jpg" alt="Adrian Cole | Senior Systems Engineer" width="100%"></a>
+
+<p><a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-icon.svg" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-link.svg" height="28" align="absmiddle" alt="Visit heshansajitha.github.io"></a> &nbsp; <a href="https://github.com/heshansajitha/atelier-nextjs-portfolio">Source</a></p>
+
+<h3><a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/">Adrian Cole | Senior Systems Engineer</a></h3>
+
+<p>Portfolio and engineering case studies by a senior systems engineer working on distributed services, edge runtimes and developer tooling.</p>
 
 ---
 
