@@ -11,7 +11,7 @@ import sharp from "sharp";
 const OWNER = "heshansajitha";
 const TOPIC = "showcase";
 const EMAIL = "shane.dev.official.saji7@gmail.com";
-const DRIVE_URL = "https://drive.google.com/drive/folders/PASTE_YOUR_FOLDER_ID_HERE";
+const DRIVE_URL = "https://drive.google.com/drive/folders/1Er6O_KOCb1OZzLU_vhNrX2XxIZ4GcJ5l?usp=drive_link";
 const TIMEOUT_MS = 6000;
 const MAX_REDIRECTS = 5;
 const MAX_HTML_BYTES = 1_500_000;
