@@ -88,7 +88,17 @@
   <p>Public repositories tagged with <code>showcase</code>, synced with live OG previews and site icons.</p>
 </div>
 
-<a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-og.jpg" alt="Adrian Cole | Senior Systems Engineer" width="100%"></a>
+<a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-og.jpg" alt="Nadeesha Perera — Product &amp; Brand Designer" width="100%"></a>
+
+<p><a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-icon.svg" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="https://heshansajitha.github.io/designer-atelier-portfolio/"><img src="assets/generated/designer-atelier-portfolio-link.svg" height="28" align="absmiddle" alt="Visit heshansajitha.github.io"></a> &nbsp; <a href="https://github.com/heshansajitha/designer-atelier-portfolio">Source</a></p>
+
+<h3><a href="https://heshansajitha.github.io/designer-atelier-portfolio/">Nadeesha Perera — Product &amp; Brand Designer</a></h3>
+
+<p>Product and brand designer in Colombo shaping fintech, commerce and identity systems, from research through shipped interface.</p>
+
+---
+
+<a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-og.png" alt="Adrian Cole | Senior Systems Engineer" width="100%"></a>
 
 <p><a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-icon.svg" width="42" align="absmiddle" alt=""></a> &nbsp; <a href="https://heshansajitha.github.io/atelier-nextjs-portfolio/"><img src="assets/generated/atelier-nextjs-portfolio-link.svg" height="28" align="absmiddle" alt="Visit heshansajitha.github.io"></a> &nbsp; <a href="https://github.com/heshansajitha/atelier-nextjs-portfolio">Source</a></p>
 

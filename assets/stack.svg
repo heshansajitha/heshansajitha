@@ -38,7 +38,7 @@
 <circle class="pulse" cx="30" cy="33" r="5" fill="#22c55e"/>
 <text class="sans" x="48" y="39" fill="#ffffff" font-size="18.5" font-weight="800">HOW PROJECTS ARE BUILT &amp; SHIPPED</text>
 <text class="mono" x="1170" y="28" fill="#64748b" font-size="10.5" font-weight="700" text-anchor="end">DETECTED REPOSITORY LANGUAGES</text>
-<text class="mono" x="1170" y="48" fill="#14532d" font-size="12.5" font-weight="800" text-anchor="end">TypeScript (2)</text>
+<text class="mono" x="1170" y="48" fill="#14532d" font-size="12.5" font-weight="800" text-anchor="end">TypeScript (3)</text>
 <path class="flow" d="M 298 222 H 318"/>
 <g transform="translate(28,86)">
 <rect width="270" height="274" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
